@@ -229,21 +229,6 @@ button { font: inherit; color: inherit; }
 .text-link:hover .arw { transform: translateX(4px); }
 .text-link:hover { color: var(--primary-deep); }
 
-/* 확인 필요 배지 */
-.badge-pending {
-  display: inline-block;
-  padding: 2px 9px;
-  border-radius: 6px;
-  background: #FFF3D6;
-  color: #7A5400;
-  border: 1px solid #EBD49B;
-  font-family: var(--font-body);
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1.5;
-  white-space: nowrap;
-  vertical-align: 2px;
-}
 /* 가상 예시 배지 */
 .badge-sample {
   display: inline-flex;
@@ -264,6 +249,170 @@ button { font: inherit; color: inherit; }
   border-radius: 50%;
   background: var(--accent);
 }
+
+/* ── 직접 답변 박스 (질문형 아코디언 바로 아래) ───────────────────── */
+.model-answer {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  margin: 0 0 22px;
+  padding: 22px 26px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--primary);
+  border-radius: 4px var(--radius-sm) var(--radius-sm) 4px;
+}
+.model-answer .answer-label {
+  margin-top: 2px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--primary);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  white-space: nowrap;
+}
+.model-answer p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--text);
+  word-break: keep-all;
+}
+
+/* ── 대표 가상 사례 · 통합 운영 비교표 ───────────────────────────── */
+.case-card--feature {
+  background: linear-gradient(180deg, #FFFCF8 0%, var(--surface) 58%);
+  border-color: #E4D0C1;
+  padding: 30px 32px 28px;
+  margin-bottom: 36px;
+}
+.case-card--feature:hover { transform: none; box-shadow: var(--shadow-card); }
+.case-card--feature h3 { font-size: clamp(1.2rem, 2.1vw, 1.5rem); }
+.case-card--feature .badge-sample { margin-bottom: 14px; }
+.feature-lead {
+  margin: 0 0 22px;
+  max-width: 72ch;
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--muted);
+  word-break: keep-all;
+}
+.feature-foot {
+  margin: 18px 0 0;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+.compare-wrap {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  table-layout: fixed;
+}
+.compare-table caption {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.compare-table thead th {
+  padding: 16px 20px 15px;
+  text-align: left;
+  vertical-align: bottom;
+  background: var(--tint);
+  border-bottom: 1px solid var(--border);
+  font-weight: 400;
+}
+.compare-table thead th + th { border-left: 1px solid var(--border); }
+.ct-kind {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  color: var(--accent-ink);
+}
+.ct-title {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  color: var(--primary);
+}
+.compare-table tbody td {
+  width: 50%;
+  padding: 20px;
+  vertical-align: top;
+}
+.compare-table tbody td + td { border-left: 1px solid var(--border); }
+.ct-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+.ct-list li {
+  position: relative;
+  padding-left: 15px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+  word-break: keep-all;
+}
+.ct-list li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: .62em;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--sand);
+}
+.ct-list--std { gap: 14px; }
+.ct-list--std li { padding-left: 0; }
+.ct-list--std li::before { display: none; }
+.ct-list--std b {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--primary);
+}
+.ct-list--std b span {
+  margin-left: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: var(--muted);
+}
+
+/* 업종 예시 소제목 */
+.card-group-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 18px;
+  font-family: var(--font-head);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: .01em;
+  color: var(--muted);
+}
+.card-group-title::after { content: ""; flex: 1 1 auto; height: 1px; background: var(--border); }
 
 /* ==========================================================================
    헤더
@@ -732,7 +881,7 @@ button { font: inherit; color: inherit; }
 }
 .train-card h3 { font-size: var(--fs-card); font-weight: 600; margin-bottom: 12px; }
 .train-card p { color: var(--muted); font-size: 17px; }
-.train-card .badge-pending { margin-top: 14px; }
+.train-card .card-note { margin-top: 12px; font-size: 14.5px; font-weight: 600; color: var(--primary); }
 
 /* 경력 */
 .exp-card {
@@ -823,15 +972,10 @@ button { font: inherit; color: inherit; }
 .footer-info dd { margin: 0; color: rgba(255, 255, 255, .86); }
 .footer-info a { text-decoration: underline; text-underline-offset: 3px; }
 .footer-info a:hover { color: #fff; }
-.footer-info .badge-pending { background: rgba(255, 153, 102, .16); border-color: rgba(255, 153, 102, .4); color: #FFC7A3; }
 
 .footer-links { display: grid; gap: 12px; justify-items: end; align-content: start; font-size: 15px; }
 .footer-links a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
-.footer-links .pending-link {
-  color: rgba(255, 255, 255, .45);
-  border-bottom: 1px dashed rgba(255, 255, 255, .28);
-  cursor: help;
-}
+.footer-links .footer-prep { font-size: 14px; color: rgba(255, 255, 255, .5); }
 .footer-links .ext { font-weight: 700; color: #FFC7A3; }
 
 .footer-legal {
@@ -1118,6 +1262,27 @@ button { font: inherit; color: inherit; }
   padding: 18px;
 }
 .profile-photo strong { display: block; color: var(--primary); font-size: 17px; margin-bottom: 4px; }
+.profile-photo--monogram {
+  background: linear-gradient(160deg, var(--tint) 0%, #F2E0D3 100%);
+  border: 1px solid var(--border);
+  color: var(--primary);
+}
+.profile-photo .monogram {
+  display: block;
+  font-family: var(--font-head);
+  font-size: clamp(2rem, 4.6vw, 2.9rem);
+  font-weight: 800;
+  letter-spacing: .06em;
+  color: var(--primary);
+}
+.profile-photo .monogram-sub {
+  display: block;
+  margin-top: 10px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  letter-spacing: .02em;
+  color: var(--muted);
+}
 .profile-name { margin-top: 20px; font-family: var(--font-head); font-size: 30px; font-weight: 700; letter-spacing: -.02em; }
 .profile-role { margin-top: 4px; font-size: 16px; color: var(--primary); font-weight: 700; }
 .profile-cv {
@@ -1330,7 +1495,7 @@ button { font: inherit; color: inherit; }
 .contact-card dd { margin: 0; font-size: 17px; }
 .contact-card .big { font-family: var(--font-head); font-size: 26px; font-weight: 700; letter-spacing: -.01em; }
 .contact-card a:hover { color: #FFC7A3; text-decoration: underline; text-underline-offset: 4px; }
-.contact-card .badge-pending { background: rgba(255, 153, 102, .18); border-color: rgba(255, 153, 102, .45); color: #FFC7A3; }
+.contact-card dd .dd-sub { display: block; margin-top: 4px; font-size: 14.5px; color: var(--muted); }
 
 .after-steps {
   background: var(--tint);
@@ -1565,6 +1730,27 @@ dialog.review::backdrop { background: rgba(41, 33, 34, .55); backdrop-filter: bl
   .model-index .meta { flex-basis: 100%; margin-left: 42px; }
   .model-toggle .q-text { font-size: 18px; }
   .model-panel-inner { padding-bottom: 26px; }
+
+  .model-answer { grid-template-columns: 1fr; gap: 10px; padding: 18px 18px; }
+  .model-answer p { font-size: 16px; }
+  .case-card--feature { padding: 24px 18px 22px; margin-bottom: 28px; }
+  .feature-lead { font-size: 16px; }
+  .compare-table { table-layout: auto; }
+  .compare-table thead { display: none; }
+  .compare-table, .compare-table tbody, .compare-table tr, .compare-table td { display: block; width: 100%; }
+  .compare-table tbody td { padding: 18px; }
+  .compare-table tbody td + td { border-left: 0; border-top: 1px solid var(--border); }
+  .compare-table tbody td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 10px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .03em;
+    color: var(--accent-ink);
+  }
+  .ct-title { font-size: 16.5px; }
+  .ct-list li { font-size: 15.5px; }
 
   .field-grid { grid-template-columns: 1fr; }
   .checkbox-grid { grid-template-columns: 1fr; }
