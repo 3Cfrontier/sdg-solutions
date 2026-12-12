@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실무 예시 | SDG Solutions</title>
+<meta name="description" content="규격별 경영시스템 구축 모델. ISO 9001·14001·45001, 27001·27701, 42001·53001 규격별로 현장 과제 → 구축 방향 → 목표 산출물을 정리한 설명용 가상 구축 예시입니다.">
+<meta name="theme-color" content="#822E46">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23822E46'/%3E%3Cpath d='M22 74c18 0 26-3 33-13 6-9 7-20 14-28' stroke='%23fff' stroke-width='9' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="./assets/styles.css">
+<noscript><style>[data-reveal]{opacity:1 !important;transform:none !important;}</style></noscript>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./index.html" aria-label="SDG Solutions 홈">
+      <svg class="logo-mark" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <rect x="6" y="6" width="88" height="88" rx="15" stroke="currentColor" stroke-width="6.5"/>
+        <path d="M23 74.5c17.6 0 26.4-2.4 33.2-11.6 5.9-8 6.9-19 13.6-28 3.1-4.2 6.6-6.6 10.8-7.7"
+              stroke="currentColor" stroke-width="8.5" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-text">
+        <strong>SDG</strong>
+        <span class="brand-en">SOLUTIONS</span>
+        <span class="sig-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+      <span class="nav-toggle-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      메뉴
+    </button>
+
+    <nav class="nav" id="primary-nav" aria-label="주 메뉴">
+      <ul>
+        <li><a href="./index.html#consulting">컨설팅 분야</a></li>
+        <li><a href="./cases.html" aria-current="page">실무 예시</a></li>
+        <li><a href="./process.html">진행 방식 &amp; 파트너</a></li>
+        <li><a href="./index.html#training">교육</a></li>
+      </ul>
+    </nav>
+
+    <a class="btn btn--primary header-cta" href="./contact.html">상담·문의</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="page-head">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <a href="./index.html">홈</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">실무 예시</span>
+      </nav>
+      <h1>규격별 경영시스템 구축 모델</h1>
+      <p>같은 규격이라도 업종과 현재 수준에 따라 구축 방식이 달라집니다. 규격별로 어떤 과제를 어떻게 풀고, 무엇을 남기는지 정리했습니다.</p>
+      <span class="sig-lines sig-lines--lg" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+
+      <div class="note-box" data-reveal>
+        <svg class="note-icon" viewBox="0 0 20 20" aria-hidden="true" fill="none">
+          <circle cx="10" cy="10" r="8.2" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M10 9v5M10 6.3v.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <p><strong>아래 모델은 각 규격에서 일반적으로 수행하는 구축 내용을 바탕으로 쓴 설명용 가상 예시입니다.</strong>
+          실제 수행 사례의 업종과 내용으로 교체하면 신뢰도가 높아집니다.
+          <span class="badge-pending">실제 사례 교체 여부 확인 필요</span></p>
+      </div>
+
+      <!-- 질문형 인덱스 -->
+      <div class="model-index" data-reveal data-delay="1">
+        <h2>Where do you want to start?</h2>
+        <ol>
+          <li>
+            <a href="#model-qehs" data-open-model="model-qehs">
+              <span class="q">Q1</span>
+              <span class="t">품질 · 환경 · 안전보건 세 규격을 한 번에 가져갈 수 있을까요?</span>
+              <span class="meta">9001 · 14001 · 45001 / 3개 모델</span>
+            </a>
+          </li>
+          <li>
+            <a href="#model-is" data-open-model="model-is">
+              <span class="q">Q2</span>
+              <span class="t">정보보호와 개인정보보호를 함께 준비할 수 있나요?</span>
+              <span class="meta">27001 · 27701 / 2개 모델</span>
+            </a>
+          </li>
+          <li>
+            <a href="#model-ai" data-open-model="model-ai">
+              <span class="q">Q3</span>
+              <span class="t">AI와 ESG는 어디서부터 시작해야 할까요?</span>
+              <span class="meta">42001 · 53001 / 2개 모델</span>
+            </a>
+          </li>
+        </ol>
+      </div>
+
+      <!-- 모델 1 -->
+      <section class="model" id="model-qehs" data-accordion data-reveal>
+        <h2 class="model-head">
+          <button class="model-toggle" type="button" aria-expanded="true" aria-controls="panel-qehs">
+            <span class="q" aria-hidden="true">Q1</span>
+            <span class="q-text">품질 · 환경 · 안전보건을 하나의 체계로 가져갈 수 있을까요?</span>
+            <span class="q-meta">
+              <span class="std">ISO 9001 · 14001 · 45001</span>
+              <span>3개 구축 모델</span>
+            </span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+        </h2>
+        <div class="model-panel" id="panel-qehs">
+          <div>
+            <div class="model-panel-inner">
+              <div class="card-grid">
+
+                <article class="case-card">
+                  <div class="case-top">
+                    <span class="case-std">ISO 9001</span>
+                    <span class="case-industry">자동차 부품 제조</span>
+                  </div>
+                  <h3>공정 지표 중심으로 품질 체계 재설계</h3>
+                  <span class="badge-sample">설명용 가상 구축 예시</span>
+                  <dl class="case-rows">
+                    <div><dt>현장 과제</dt><dd>고객 클레임과 공정 불량 기록이 따로 관리됨</dd></div>
+                    <div><dt>구축 방향</dt><dd>클레임과 공정 데이터를 연결한 프로세스 지표 설정, 공정 순서에 맞춘 내부심사 체크리스트</dd></div>
+                    <div><dt>목표 산출물</dt><dd>공정 단위 부적합 추적표, 공정 순서형 내부심사 체크리스트</dd></div>
+                  </dl>
+                </article>
+
+                <article class="case-card">
+                  <div class="case-top">
+                    <span class="case-std">ISO 14001</span>
+                    <span class="case-industry">화학 · 소재</span>
+                  </div>
+                  <h3>환경 법규와 작업표준 통합</h3>
+                  <span class="badge-sample">설명용 가상 구축 예시</span>
+                  <dl class="case-rows">
+                    <div><dt>현장 과제</dt><dd>적용 법규 목록이 현장 절차와 연결되지 않음</dd></div>
+                    <div><dt>구축 방향</dt><dd>환경측면 평가와 법규 등록부 정비, 폐기물·화학물질 관리 절차를 작업표준에 반영</dd></div>
+                    <div><dt>목표 산출물</dt><dd>환경측면 · 법규 등록부, 작업표준 개정본</dd></div>
+                  </dl>
+                </article>
+
+                <article class="case-card">
+                  <div class="case-top">
+                    <span class="case-std">ISO 45001</span>
+                    <span class="case-industry">기계 · 중공업</span>
+                  </div>
+                  <h3>작업 단위 위험성평가와 협력사 관리</h3>
+                  <span class="badge-sample">설명용 가상 구축 예시</span>
+                  <dl class="case-rows">
+                    <div><dt>현장 과제</dt><dd>위험성평가가 서류 중심으로 운영됨</dd></div>
+                    <div><dt>구축 방향</dt><dd>작업 단위 위험성평가 재실시, 협력사 안전관리 기준과 비상대응 훈련 체계 수립</dd></div>
+                    <div><dt>목표 산출물</dt><dd>작업 단위 위험성평가표, 협력사 안전관리 기준과 훈련 기록</dd></div>
+                  </dl>
+                </article>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 모델 2 -->
+      <section class="model" id="model-is" data-accordion data-reveal>
+        <h2 class="model-head">
+          <button class="model-toggle" type="button" aria-expanded="false" aria-controls="panel-is">
+            <span class="q" aria-hidden="true">Q2</span>
+            <span class="q-text">정보보호와 개인정보보호를 함께 준비할 수 있나요?</span>
+            <span class="q-meta">
+              <span class="std">ISO/IEC 27001 · 27701</span>
+              <span>2개 구축 모델</span>
+            </span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+        </h2>
+        <div class="model-panel" id="panel-is">
+          <div>
+            <div class="model-panel-inner">
+              <div class="card-grid card-grid--2">
+
+                <article class="case-card">
+                  <div class="case-top">
+                    <span class="case-std">ISO/IEC 27001</span>
+                    <span class="case-industry">IT 서비스 · 공공</span>
+                  </div>
+                  <h3>정보자산 위험평가와 통제 체계 수립</h3>
+                  <span class="badge-sample">설명용 가상 구축 예시</span>
+                  <dl class="case-rows">
+                    <div><dt>현장 과제</dt><dd>고객사와 입찰에서 정보보호 인증을 요구</dd></div>
+                    <div><dt>구축 방향</dt><dd>정보자산 식별과 위험평가, 적용성 보고서(SoA) 작성, 접근통제와 사고대응 절차 수립</dd></div>
+                    <div><dt>목표 산출물</dt><dd>자산 · 위험평가 대장, 적용성 보고서(SoA), 사고대응 절차서</dd></div>
+                  </dl>
+                </article>
+
+                <article class="case-card">
+                  <div class="case-top">
+                    <span class="case-std">ISO/IEC 27701</span>
+                    <span class="case-industry">개인정보 처리 기관</span>
+                  </div>
+                  <h3>개인정보 처리 흐름 정비</h3>
+                  <span class="badge-sample">설명용 가상 구축 예시</span>
+                  <dl class="case-rows">
+                    <div><dt>현장 과제</dt><dd>위탁 업무가 많아 책임 범위가 불분명</dd></div>
+                    <div><dt>구축 방향</dt><dd>개인정보 처리 흐름도 작성, 위탁자와 수탁자 책임 구분, 개인정보보호법 요구사항과 통제 연결</dd></div>
+                    <div><dt>목표 산출물</dt><dd>개인정보 처리 흐름도, 위탁 · 수탁 책임 대장</dd></div>
+                  </dl>
+                </article>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 모델 3 -->
+      <section class="model" id="model-ai" data-accordion data-reveal>
+        <h2 class="model-head">
+          <button class="model-toggle" type="button" aria-expanded="false" aria-controls="panel-ai">
+            <span class="q" aria-hidden="true">Q3</span>
+            <span class="q-text">AI와 ESG는 어디서부터 시작해야 할까요?</span>
+            <span class="q-meta">
+              <span class="std">ISO/IEC 42001 · ISO/UNDP 53001</span>
+              <span>2개 구축 모델</span>
+            </span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+        </h2>
+        <div class="model-panel" id="panel-ai">
+          <div>
+            <div class="model-panel-inner">
+              <div class="card-grid card-grid--2">
+
+                <article class="case-card">
+                  <div class="case-top">
+                    <span class="case-std">ISO/IEC 42001</span>
+                    <span class="case-industry">AI 서비스 도입 기업</span>
+                  </div>
+                  <h3>AI 운영 책임 체계 수립</h3>
+                  <span class="badge-sample">설명용 가상 구축 예시</span>
+                  <dl class="case-rows">
+                    <div><dt>현장 과제</dt><dd>부서마다 AI를 도입해 전사 기준이 없음</dd></div>
+                    <div><dt>구축 방향</dt><dd>AI 시스템 목록 작성과 영향평가, AI 정책과 책임 체계 수립, 데이터와 모델의 수명주기 관리 절차</dd></div>
+                    <div><dt>목표 산출물</dt><dd>AI 시스템 목록 · 영향평가서, AI 정책, 수명주기 관리 절차</dd></div>
+                  </dl>
+                </article>
+
+                <article class="case-card">
+                  <div class="case-top">
+                    <span class="case-std">ISO/UNDP 53001</span>
+                    <span class="case-industry">ESG 경영 추진 조직</span>
+                  </div>
+                  <h3>SDGs 목표를 경영계획에 연결</h3>
+                  <span class="badge-sample">설명용 가상 구축 예시</span>
+                  <dl class="case-rows">
+                    <div><dt>현장 과제</dt><dd>ESG 활동이 경영 목표와 따로 운영됨</dd></div>
+                    <div><dt>구축 방향</dt><dd>우선 SDGs 목표 선정, 목표와 지표를 경영계획에 반영, 이해관계자 참여와 성과 공개 체계</dd></div>
+                    <div><dt>목표 산출물</dt><dd>SDGs 목표 · 지표 맵, 이해관계자 참여 계획, 성과 공개 초안</dd></div>
+                  </dl>
+                </article>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta-band" data-reveal>
+        <div>
+          <h2>우리 업종의 모델이 궁금하신가요?</h2>
+          <p>업종과 규격을 알려 주시면 유사한 구축 방향을 중심으로 안내해 드립니다.</p>
+        </div>
+        <a class="btn btn--accent" href="./contact.html">상담·문의 <span class="btn__arw" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="./index.html" aria-label="SDG Solutions 홈">
+          <svg class="logo-mark" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <rect x="6" y="6" width="88" height="88" rx="15" stroke="currentColor" stroke-width="6.5"/>
+            <path d="M23 74.5c17.6 0 26.4-2.4 33.2-11.6 5.9-8 6.9-19 13.6-28 3.1-4.2 6.6-6.6 10.8-7.7"
+                  stroke="currentColor" stroke-width="8.5" stroke-linecap="round"/>
+          </svg>
+          <span class="brand-text">
+            <strong>SDG</strong>
+            <span class="brand-en">SOLUTIONS</span>
+          </span>
+        </a>
+        <span class="sig-lines sig-lines--lg sig-lines--light" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <p class="footer-tagline">Solutions for a Better Future</p>
+      </div>
+
+      <dl class="footer-info">
+        <div><dt>주소</dt><dd>경기도 양평군 서종면 내문호길 8, 102</dd></div>
+        <div><dt>대표전화</dt><dd><a href="tel:01088908543">010-8890-8543</a></dd></div>
+        <div><dt>이메일</dt><dd><a href="mailto:jkandrew@naver.com">jkandrew@naver.com</a></dd></div>
+        <div><dt>상담시간</dt><dd><span class="badge-pending">확인 필요</span></dd></div>
+        <div><dt>사업자정보</dt><dd>상호 · 대표자 · 사업자등록번호 <span class="badge-pending">확인 필요</span></dd></div>
+      </dl>
+
+      <nav class="footer-links" aria-label="하단 메뉴">
+        <span class="pending-link" title="문안 확인 후 게시">개인정보처리방침</span>
+        <span class="pending-link" title="문안 확인 후 게시">이용약관</span>
+        <a class="ext" href="https://interaiedu.com" target="_blank" rel="noopener">국제AI교육원 바로가기 ↗</a>
+      </nav>
+    </div>
+
+    <div class="footer-legal">
+      <p class="disclaimer">SDG Solutions는 컨설팅 수행기관이며, 인증서 발급은 독립 인증기관의 절차에 따릅니다.</p>
+      <p>© 2026 SDG Solutions. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" role="group" aria-label="빠른 상담">
+  <a class="btn btn--primary mobile-call" href="tel:01088908543">
+    <span>전화 상담</span><small>010-8890-8543</small>
+  </a>
+  <a class="btn btn--ghost" href="./contact.html">문의 접수</a>
+</div>
+
+<script src="./assets/app.js" defer></script>
+</body>
+</html>
