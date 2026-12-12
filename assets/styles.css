@@ -1270,17 +1270,17 @@ button { font: inherit; color: inherit; }
 .profile-photo .monogram {
   display: block;
   font-family: var(--font-head);
-  font-size: clamp(2rem, 4.6vw, 2.9rem);
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
   font-weight: 800;
-  letter-spacing: .06em;
+  letter-spacing: .12em;
   color: var(--primary);
 }
 .profile-photo .monogram-sub {
   display: block;
-  margin-top: 10px;
-  font-size: 13.5px;
-  line-height: 1.6;
-  letter-spacing: .02em;
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 1.7;
+  letter-spacing: .22em;
   color: var(--muted);
 }
 .profile-name { margin-top: 20px; font-family: var(--font-head); font-size: 30px; font-weight: 700; letter-spacing: -.02em; }
@@ -1495,7 +1495,7 @@ button { font: inherit; color: inherit; }
 .contact-card dd { margin: 0; font-size: 17px; }
 .contact-card .big { font-family: var(--font-head); font-size: 26px; font-weight: 700; letter-spacing: -.01em; }
 .contact-card a:hover { color: #FFC7A3; text-decoration: underline; text-underline-offset: 4px; }
-.contact-card dd .dd-sub { display: block; margin-top: 4px; font-size: 14.5px; color: var(--muted); }
+.contact-card dd .dd-sub { display: block; margin-top: 4px; font-size: 14.5px; color: rgba(255, 255, 255, .68); }
 
 .after-steps {
   background: var(--tint);
