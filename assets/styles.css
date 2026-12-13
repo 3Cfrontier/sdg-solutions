@@ -974,6 +974,7 @@ button { font: inherit; color: inherit; }
 .footer-info a:hover { color: #fff; }
 
 .footer-links { display: grid; gap: 12px; justify-items: end; align-content: start; font-size: 15px; }
+.footer-links a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .footer-links a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 .footer-links .footer-prep { font-size: 14px; color: rgba(255, 255, 255, .5); }
 .footer-links .ext { font-weight: 700; color: #FFC7A3; }
@@ -1488,6 +1489,77 @@ button { font: inherit; color: inherit; }
 .privacy-details dl { margin: 12px 0 0; display: grid; gap: 8px; }
 .privacy-details dt { font-weight: 700; color: var(--text); }
 .privacy-details dd { margin: 0 0 4px; }
+.privacy-details .privacy-more { margin-top: 14px; }
+.privacy-details .privacy-more a {
+  font-weight: 700;
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ==========================================================================
+   개인정보처리방침 (정적 문서 페이지)
+   ========================================================================== */
+.legal-doc { max-width: 900px; font-size: 17px; line-height: 1.8; color: var(--text); }.legal-doc .legal-head { margin-bottom: 30px; }
+.legal-doc .legal-head p { margin: 0; color: var(--muted); }
+.legal-doc .legal-head .legal-date {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: .01em;
+}
+.legal-doc .legal-summary {
+  background: var(--tint);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 26px;
+  margin: 0 0 38px;
+}
+.legal-doc .legal-summary h2 { margin: 0 0 10px; font-size: 19px; }
+.legal-doc .legal-summary p { margin: 0 0 8px; font-size: 16px; }
+.legal-doc .legal-summary p:last-child { margin-bottom: 0; }
+.legal-doc h2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 38px 0 12px;
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+.legal-doc h2 .legal-num {
+  display: inline-block;
+  min-width: 2.1em;
+  font-family: var(--font-head);
+  color: var(--primary);
+}
+.legal-doc h3 { font-size: 17.5px; font-weight: 700; margin: 22px 0 8px; }
+.legal-doc p { margin: 0 0 12px; }
+.legal-doc ul, .legal-doc ol { margin: 0 0 14px; padding-left: 22px; }
+.legal-doc ul { list-style: disc outside; }
+.legal-doc ol { list-style: decimal outside; }
+.legal-doc li { margin: 0 0 6px; padding-left: 2px; }
+.legal-doc li:last-child { margin-bottom: 0; }
+.legal-doc li::marker { color: var(--primary); }
+.legal-doc .legal-note { font-size: 15.5px; color: var(--muted); }
+.legal-facts { margin: 0 0 16px; display: grid; gap: 10px; }
+.legal-facts > div {
+  display: grid;
+  grid-template-columns: 158px minmax(0, 1fr);
+  gap: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-soft);
+}
+.legal-facts > div:last-child { border-bottom: 0; padding-bottom: 0; }
+.legal-facts dt { font-weight: 700; color: var(--text); }
+.legal-facts dd { margin: 0; color: var(--text); overflow-wrap: break-word; word-break: keep-all; }
+.legal-doc .legal-foot {
+  margin-top: 42px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  font-size: 15.5px;
+  color: var(--muted);
+}
+.legal-doc .legal-foot p { margin: 0 0 6px; }
 
 .form-actions { margin-top: 28px; }
 .form-actions .btn { width: 100%; padding: 17px 28px; }
@@ -1610,6 +1682,39 @@ dialog.review::backdrop { background: rgba(41, 33, 34, .55); backdrop-filter: bl
 .review-actions .btn { flex: 1 1 140px; padding: 14px 18px; font-size: 16px; }
 .review-actions .btn:first-child { flex: 1.5 1 170px; }
 .review-actions [data-close] { flex: 0 0 auto; }
+.review-actions .btn.is-done { background: #1F6B3B; border-color: #1F6B3B; color: #fff; }
+.review-actions .btn.is-done:hover { background: #17522D; border-color: #17522D; color: #fff; }
+
+.review-status {
+  flex: 1 1 100%;
+  margin: 0 0 2px;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--muted);
+  overflow-wrap: break-word;
+  word-break: keep-all;
+}
+.review-status:empty { display: none; }
+.review-status[data-state="ok"] { color: #1F6B3B; }
+.review-status[data-state="error"] { color: #B03225; }
+
+.review-copy-fallback {
+  display: block;
+  width: 100%;
+  min-height: 132px;
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--text);
+  background: #FFFDFA;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  resize: vertical;
+}
+.review-copy-fallback[hidden] { display: none; }
 
 /* ==========================================================================
    모바일 하단 고정 바
@@ -1796,6 +1901,11 @@ dialog.review::backdrop { background: rgba(41, 33, 34, .55); backdrop-filter: bl
   .contact-card { padding: 24px 22px; }
   .review-body { padding: 26px 22px 10px; }
   .review-actions { padding: 16px 22px 20px; }
+
+  .legal-doc { font-size: 16.5px; line-height: 1.75; }
+  .legal-doc h2 { font-size: 20px; margin-top: 32px; }
+  .legal-doc .legal-summary { padding: 20px 20px; }
+  .legal-facts > div { grid-template-columns: 1fr; gap: 2px; }
 
   .cta-band { padding: 30px 24px; border-radius: 16px; }
   .cta-band h2 { font-size: 23px; }

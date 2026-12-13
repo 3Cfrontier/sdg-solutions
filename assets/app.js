@@ -318,6 +318,18 @@
       });
     });
 
+    // 확인 안내창의 '문의 내용 복사하기'가 사용할 제목·본문
+    var inquirySubject = '';
+    var inquiryBody = '';
+    var MAIL_TO = 'jkandrew@naver.com';
+
+    var buildCopyText = function () {
+      return '받는 사람: ' + MAIL_TO + '\n'
+        + '메일 제목: ' + inquirySubject + '\n\n'
+        + inquiryBody + '\n\n'
+        + '※ 홈페이지 문의 폼에서 작성한 내용입니다.';
+    };
+
     var submitHandler = function (e) {
       e.preventDefault();
       var invalid = validate();
@@ -345,13 +357,14 @@
         reviewList.appendChild(wrap);
       });
 
+      inquirySubject = '[상담 문의] ' + (form.elements['company'].value || '').trim();
+      inquiryBody = rows.map(function (row) { return row[0] + ': ' + row[1]; }).join('\n');
+
       if (mailLink) {
-        var subject = '[상담 문의] ' + (form.elements['company'].value || '').trim();
-        var body = rows.map(function (row) { return row[0] + ': ' + row[1]; }).join('\n');
         mailLink.setAttribute(
           'href',
-          'mailto:jkandrew@naver.com?subject=' + encodeURIComponent(subject) +
-          '&body=' + encodeURIComponent(body + '\n\n※ 홈페이지 문의 폼에서 작성한 내용입니다.')
+          'mailto:' + MAIL_TO + '?subject=' + encodeURIComponent(inquirySubject) +
+          '&body=' + encodeURIComponent(inquiryBody + '\n\n※ 홈페이지 문의 폼에서 작성한 내용입니다.')
         );
       }
 
@@ -362,12 +375,110 @@
 
     form.addEventListener('submit', submitHandler);
 
+    /* --- 문의 내용 복사 (메일 앱이 없는 환경 대비) ------------------------- */
+    var copyBtn = dialog ? dialog.querySelector('[data-copy-inquiry]') : null;
+    var copyStatus = dialog ? dialog.querySelector('[data-copy-status]') : null;
+    var copyFallback = dialog ? dialog.querySelector('[data-copy-fallback]') : null;
+    var copyResetTimer = null;
+    var COPY_LABEL = '문의 내용 복사하기';
+
+    var setCopyStatus = function (message, state) {
+      if (!copyStatus) { return; }
+      copyStatus.textContent = message || '';
+      if (state) { copyStatus.setAttribute('data-state', state); }
+      else { copyStatus.removeAttribute('data-state'); }
+    };
+
+    // textarea select + execCommand 복사 (구형 브라우저·권한 거부 대비)
+    var legacyCopy = function (text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      var ok = false;
+      try {
+        ta.focus();
+        ta.select();
+        if (ta.setSelectionRange) { ta.setSelectionRange(0, ta.value.length); }
+        ok = document.execCommand('copy');
+      } catch (err) {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+      return ok;
+    };
+
+    var copyToClipboard = function (text) {
+      return new Promise(function (resolve) {
+        var tryLegacy = function () { resolve(legacyCopy(text)); };
+        if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(function () {
+            resolve(true);
+          }).catch(tryLegacy);
+        } else {
+          tryLegacy();
+        }
+      });
+    };
+
+    var resetCopyFeedback = function () {
+      if (copyResetTimer) { window.clearTimeout(copyResetTimer); copyResetTimer = null; }
+      if (copyBtn) {
+        copyBtn.textContent = COPY_LABEL;
+        copyBtn.classList.remove('is-done');
+      }
+      setCopyStatus('');
+      if (copyFallback) {
+        copyFallback.hidden = true;
+        copyFallback.value = '';
+      }
+    };
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        if (!inquiryBody) { return; }
+        var text = buildCopyText();
+        copyToClipboard(text).then(function (ok) {
+          if (ok) {
+            if (copyFallback) {
+              copyFallback.hidden = true;
+              copyFallback.value = '';
+            }
+            setCopyStatus('복사되었습니다. 웹메일(Gmail·네이버 메일 등) 본문에 붙여넣어 보내 주세요. 받는 사람: ' + MAIL_TO, 'ok');
+            copyBtn.textContent = '복사되었습니다';
+            copyBtn.classList.add('is-done');
+            if (copyResetTimer) { window.clearTimeout(copyResetTimer); }
+            copyResetTimer = window.setTimeout(function () {
+              copyBtn.textContent = COPY_LABEL;
+              copyBtn.classList.remove('is-done');
+            }, 4000);
+          } else {
+            if (copyResetTimer) { window.clearTimeout(copyResetTimer); copyResetTimer = null; }
+            copyBtn.textContent = COPY_LABEL;
+            copyBtn.classList.remove('is-done');
+            setCopyStatus('자동 복사가 되지 않았습니다. 아래 내용을 직접 선택해 복사(Ctrl+C)해 주세요.', 'error');
+            if (copyFallback) {
+              copyFallback.value = text;
+              copyFallback.hidden = false;
+              copyFallback.focus();
+              copyFallback.select();
+              copyFallback.scrollTop = 0;
+            }
+          }
+        });
+      });
+    }
+
     if (dialog && typeof dialog.showModal === 'function') {
       Array.prototype.forEach.call(dialog.querySelectorAll('[data-close]'), function (btn) {
         btn.addEventListener('click', function () { dialog.close(); });
       });
       dialog.addEventListener('close', function () {
         var last = dialog.__lastFocus;
+        resetCopyFeedback();
         if (last && last.focus) { last.focus(); }
       });
       dialog.addEventListener('click', function (e) {
