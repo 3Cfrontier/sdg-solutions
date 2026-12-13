@@ -1324,6 +1324,7 @@ button { font: inherit; color: inherit; }
 .chip--more { background: var(--accent-soft); border-color: #F7D2BC; color: var(--accent-ink); }
 
 .profile-photo--photo {
+  aspect-ratio: 4 / 5;
   padding: 0;
   overflow: hidden;
   background: #ECECE8;
