@@ -1698,7 +1698,7 @@ dialog.review::backdrop { background: rgba(41, 33, 34, .55); backdrop-filter: bl
   .partner-band { grid-template-columns: 1fr; gap: 14px; }
   .partner-band-body p { max-width: none; }
   .profile { grid-template-columns: 1fr; }
-  .profile-photo { max-width: 260px; }
+  .profile-photo { max-width: 260px; margin-inline: auto; }
   .cta-band { flex-direction: column; align-items: flex-start; padding: 36px 30px; }
   .model-toggle { grid-template-columns: 38px minmax(0, 1fr) 22px; padding: 22px 4px; }
   .model-toggle .q-meta { grid-column: 2; align-items: flex-start; margin-top: 6px; }
