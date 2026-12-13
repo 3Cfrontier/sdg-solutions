@@ -84,6 +84,11 @@
           <h2>문의 내용 남기기</h2>
           <p class="form-intro"><span class="req">*</span> 표시는 필수 항목입니다. 연락처는 <strong>전화 또는 이메일 중 하나</strong>만 있으면 됩니다.</p>
 
+          <p class="form-notice" role="note">
+            <strong>메일 앱에서 보내기를 눌러야 문의가 접수됩니다.</strong>
+            메일 앱이 열리지 않으면 전화로 문의해 주세요.
+          </p>
+
           <form data-contact-form novalidate>
             <div class="field-grid">
               <div class="field">
@@ -170,7 +175,7 @@
             </div>
 
             <div class="form-actions">
-              <button class="btn btn--primary" type="submit">문의 접수하기</button>
+              <button class="btn btn--primary" type="submit">문의 내용 확인</button>
             </div>
           </form>
         </div>
@@ -259,14 +264,15 @@
 <dialog class="review" id="review-dialog" aria-labelledby="review-title">
   <div class="review-body">
     <h2 id="review-title">문의 내용을 확인해 주세요</h2>
-    <p class="review-lead">아래 내용으로 문의가 준비되었습니다. 담당 컨설턴트가 확인 후 연락드립니다.</p>
+    <p class="review-lead">아래 내용으로 메일이 준비되었습니다. 아직 접수되지 않았으니 내용을 확인해 주세요.</p>
     <p class="review-note">
-      메일 앱에서 바로 전송하시거나 전화로 연락해 주세요. 접수 후 담당 컨설턴트가 확인하여 연락드립니다.
+      <strong>메일 앱에서 보내기를 눌러야 문의가 접수됩니다.</strong>
+      메일 앱이 열리지 않으면 <a href="tel:01088908543">010-8890-8543</a>으로 문의해 주세요.
     </p>
     <dl class="review-list" data-review-list></dl>
   </div>
   <div class="review-actions">
-    <a class="btn btn--primary" data-mail-link href="mailto:jkandrew@naver.com">이메일로 보내기</a>
+    <a class="btn btn--primary" data-mail-link href="mailto:jkandrew@naver.com">메일 앱 열기</a>
     <a class="btn btn--ghost" href="tel:01088908543">전화 상담</a>
     <button class="btn btn--ghost" type="button" data-close>닫기</button>
   </div>

@@ -326,7 +326,7 @@
         return;
       }
       if (!dialog || typeof dialog.showModal !== 'function') {
-        window.alert('문의 내용을 확인했습니다. 시안 단계라 자동 접수는 되지 않습니다.\n전화 010-8890-8543 또는 jkandrew@naver.com으로 연락해 주세요.');
+        window.alert('메일 앱에서 보내기를 눌러야 문의가 접수됩니다.\n메일 앱이 열리지 않으면 전화 010-8890-8543으로 문의해 주세요.');
         return;
       }
 
@@ -351,7 +351,7 @@
         mailLink.setAttribute(
           'href',
           'mailto:jkandrew@naver.com?subject=' + encodeURIComponent(subject) +
-          '&body=' + encodeURIComponent(body + '\n\n※ 홈페이지 시안에서 작성한 문의 내용입니다.')
+          '&body=' + encodeURIComponent(body + '\n\n※ 홈페이지 문의 폼에서 작성한 내용입니다.')
         );
       }
 

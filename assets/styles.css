@@ -1380,7 +1380,23 @@ button { font: inherit; color: inherit; }
   padding: 38px;
 }
 .form-card h2 { font-size: 26px; font-weight: 700; margin-bottom: 8px; }
-.form-card .form-intro { font-size: 16.5px; color: var(--muted); margin-bottom: 28px; }
+.form-card .form-intro { font-size: 16.5px; color: var(--muted); margin-bottom: 16px; }
+
+/* 작성 전 꼭 확인할 안내 — 메일 앱에서 보내야 접수됨 */
+.form-notice {
+  margin: 0 0 26px;
+  padding: 13px 16px 13px 18px;
+  background: var(--accent-soft);
+  border: 1px solid #F1CEB8;
+  border-left: 4px solid var(--accent-ink);
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  line-height: 1.62;
+  color: #6B3A1D;
+  overflow-wrap: break-word;
+  word-break: keep-all;
+}
+.form-notice strong { font-weight: 700; color: #552A12; }
 
 .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 22px; }
 .field { display: flex; flex-direction: column; gap: 8px; }
@@ -1575,8 +1591,13 @@ dialog.review::backdrop { background: rgba(41, 33, 34, .55); backdrop-filter: bl
   border-radius: var(--radius-sm);
   padding: 14px 16px;
   font-size: 14.5px;
+  line-height: 1.6;
   color: #6E4B00;
+  overflow-wrap: break-word;
+  word-break: keep-all;
 }
+.review-note strong { color: #5A3C00; }
+.review-note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
 .review-actions {
   display: flex;
   flex-wrap: wrap;
