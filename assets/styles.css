@@ -1323,31 +1323,45 @@ button { font: inherit; color: inherit; }
 }
 .chip--more { background: var(--accent-soft); border-color: #F7D2BC; color: var(--accent-ink); }
 
-.partner-card {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+.profile-photo--photo {
+  padding: 0;
+  overflow: hidden;
+  background: #ECECE8;
+  border: 1px solid var(--border);
+  border-style: solid;
+}
+.profile-photo--photo picture,
+.profile-photo--photo img {
+  display: block;
+  width: 100%;
+}
+.profile-photo--photo img { height: auto; object-fit: cover; object-position: 50% 40%; }
+
+.partner-band {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+  gap: 18px 44px;
+  align-items: start;
+  margin-top: 26px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 28px;
+  padding: 30px 32px;
 }
-.partner-card h3 {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
+.partner-band h3 {
   font-size: 21px;
   font-weight: 600;
+  color: var(--text);
 }
-.partner-card .lead {
+.partner-band .lead {
+  margin-top: 8px;
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 18px;
   color: var(--primary);
 }
-.partner-card p { font-size: 16.5px; color: var(--muted); }
-.partner-card .text-link { margin-top: 6px; }
+.partner-band-body { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.partner-band-body p { font-size: 16.5px; color: var(--muted); max-width: 60ch; }
 
 /* ==========================================================================
    상담·문의
@@ -1680,6 +1694,8 @@ dialog.review::backdrop { background: rgba(41, 33, 34, .55); backdrop-filter: bl
 
   .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .contact-layout { grid-template-columns: 1fr; }
+  .partner-band { grid-template-columns: 1fr; gap: 14px; }
+  .partner-band-body p { max-width: none; }
   .profile { grid-template-columns: 1fr; }
   .profile-photo { max-width: 260px; }
   .cta-band { flex-direction: column; align-items: flex-start; padding: 36px 30px; }
